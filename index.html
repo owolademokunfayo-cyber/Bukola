@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bukola Owolade — Shopify Expert, eCommerce Developer & SEO Specialist. Helping brands build high-converting Shopify stores, SEO optimization, email marketing and more.">
+<meta name="keywords" content="Shopify Expert, eCommerce Developer, SEO Specialist, Shopify Store Development, Email Marketing, Wix Website Design">
+<meta name="author" content="Bukola Owolade">
+<meta property="og:title" content="Bukola Owolade | Shopify Expert & eCommerce Specialist">
+<meta property="og:description" content="Helping brands build high-converting Shopify stores.">
+<meta property="og:type" content="website">
+<title>Bukola Owolade | Shopify Expert | eCommerce Developer | SEO Specialist</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ============ RESET & TOKENS ============ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#6d28d9;
+  --primary-2:#8b5cf6;
+  --accent:#06b6d4;
+  --accent-2:#f59e0b;
+  --grad:linear-gradient(135deg,#6d28d9 0%,#8b5cf6 45%,#06b6d4 100%);
+  --grad-soft:linear-gradient(135deg,rgba(109,40,217,.14),rgba(6,182,212,.14));
+  --bg:#f7f8fc;
+  --bg-2:#ffffff;
+  --bg-3:#eef0f7;
+  --text:#161827;
+  --text-2:#5b6178;
+  --border:rgba(22,24,39,.1);
+  --glass:rgba(255,255,255,.72);
+  --glass-brd:rgba(255,255,255,.55);
+  --shadow:0 18px 50px -18px rgba(30,20,80,.28);
+  --shadow-sm:0 8px 24px -10px rgba(30,20,80,.22);
+  --radius:20px;
+  --nav-h:74px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+html[data-theme="dark"]{
+  --bg:#0c0e1a;
+  --bg-2:#141728;
+  --bg-3:#1b1f35;
+  --text:#eef0fb;
+  --text-2:#a7adc9;
+  --border:rgba(255,255,255,.09);
+  --glass:rgba(20,23,40,.72);
+  --glass-brd:rgba(255,255,255,.09);
+  --shadow:0 18px 50px -18px rgba(0,0,0,.65);
+  --shadow-sm:0 8px 24px -10px rgba(0,0,0,.55);
+}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;
+  transition:background .4s var(--ease),color .4s var(--ease);
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--primary-2);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg-3)}
+::-webkit-scrollbar-thumb{background:var(--grad);border-radius:10px}
+
+.container{width:min(1180px,92%);margin-inline:auto}
+section{padding:96px 0;position:relative}
+.section-tag{
+  display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--primary-2);
+  background:var(--grad-soft);border:1px solid var(--border);
+  padding:8px 18px;border-radius:999px;margin-bottom:16px;
+}
+html[data-theme="dark"] .section-tag{color:#c4b5fd}
+.section-title{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:14px}
+.section-title span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-sub{color:var(--text-2);max-width:640px;font-size:1.05rem}
+.center{text-align:center}
+.center .section-sub{margin-inline:auto}
+
+/* ============ LOADER ============ */
+#loader{
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+  background:linear-gradient(135deg,#0c0e1a,#1a1033 60%,#0e2233);
+  transition:opacity .7s var(--ease),visibility .7s;
+}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-inner{text-align:center;color:#fff}
+.loader-logo{
+  width:74px;height:74px;margin:0 auto 22px;border-radius:22px;
+  background:var(--grad);display:grid;place-items:center;font-size:1.9rem;font-weight:800;
+  animation:loaderPulse 1.1s var(--ease) infinite alternate;
+  box-shadow:0 16px 40px -10px rgba(139,92,246,.6);
+}
+@keyframes loaderPulse{to{transform:scale(1.1) rotate(6deg);box-shadow:0 22px 50px -8px rgba(6,182,212,.65)}}
+.loader-bar{width:210px;height:5px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:8px}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#06b6d4);border-radius:99px;animation:loadFill 1.6s var(--ease) forwards}
+@keyframes loadFill{to{width:100%}}
+.loader-text{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;opacity:.75;margin-top:14px}
+
+/* ============ PARTICLES ============ */
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.particle{
+  position:absolute;border-radius:50%;opacity:.5;
+  background:radial-gradient(circle at 30% 30%,var(--primary-2),var(--accent));
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(110vh) scale(0);opacity:0}
+  10%{opacity:.55}
+  90%{opacity:.4}
+  100%{transform:translateY(-12vh) scale(1);opacity:0}
+}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:-1;animation:blobMove 16s ease-in-out infinite alternate}
+.blob.b1{width:460px;height:460px;background:radial-gradient(circle,#7c3aed,transparent 70%);top:-120px;left:-140px}
+.blob.b2{width:420px;height:420px;background:radial-gradient(circle,#06b6d4,transparent 70%);bottom:-140px;right:-120px;animation-delay:-6s}
+.blob.b3{width:340px;height:340px;background:radial-gradient(circle,#f59e0b,transparent 70%);top:40%;left:55%;opacity:.2;animation-delay:-10s}
+@keyframes blobMove{to{transform:translate(60px,40px) scale(1.15)}}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);
+  display:flex;align-items:center;
+  background:var(--glass);backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid transparent;transition:.4s var(--ease);
+}
+.nav.scrolled{border-bottom-color:var(--glass-brd);box-shadow:var(--shadow-sm);height:64px}
+.nav .container{display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(1240px,94%)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.12rem;letter-spacing:-.02em}
+.logo-mark{
+  width:42px;height:42px;border-radius:13px;background:var(--grad);display:grid;place-items:center;
+  color:#fff;font-size:1.1rem;box-shadow:0 10px 24px -8px rgba(109,40,217,.55);
+  transition:transform .45s var(--ease);
+}
+.logo:hover .logo-mark{transform:rotate(-12deg) scale(1.07)}
+.logo small{display:block;font-size:.63rem;font-weight:600;color:var(--text-2);letter-spacing:.14em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{
+  position:relative;padding:9px 15px;border-radius:10px;font-size:.93rem;font-weight:600;
+  color:var(--text-2);transition:.3s var(--ease);
+}
+.nav-links a::after{
+  content:"";position:absolute;left:15px;right:15px;bottom:5px;height:2.5px;border-radius:9px;
+  background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:42px;height:42px;border-radius:13px;border:1px solid var(--border);
+  background:var(--bg-2);display:grid;place-items:center;cursor:pointer;font-size:1rem;
+  color:var(--text);transition:.35s var(--ease);
+}
+.icon-btn:hover{background:var(--grad);color:#fff;transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.nav-cta{
+  padding:11px 22px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;
+  font-size:.9rem;border:none;cursor:pointer;position:relative;overflow:hidden;
+  transition:.4s var(--ease);box-shadow:0 12px 28px -10px rgba(109,40,217,.55);
+}
+.nav-cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 34px -10px rgba(6,182,212,.55)}
+.nav-cta::before{
+  content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transition:left .6s var(--ease);
+}
+.nav-cta:hover::before{left:130%}
+.hamburger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;border-radius:13px;border:1px solid var(--border);background:var(--bg-2);cursor:pointer;z-index:1101}
+.hamburger span{width:21px;height:2.4px;background:var(--text);border-radius:9px;transition:.35s var(--ease)}
+.hamburger.open span:nth-child(1){transform:translateY(7.4px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7.4px) rotate(-45deg)}
+
+/* ============ HERO ============ */
+#home{min-height:100vh;display:flex;align-items:center;padding-top:var(--nav-h);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:2}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;font-size:.8rem;font-weight:700;
+  background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(12px);
+  padding:8px 17px;border-radius:999px;color:var(--primary-2);margin-bottom:22px;
+  box-shadow:var(--shadow-sm);
+}
+.hero-badge i{color:var(--accent);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.hero h1{
+  font-size:clamp(2.3rem,5.4vw,4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;
+  margin-bottom:20px;
+}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.type-line{min-height:1.35em;color:var(--accent);font-size:clamp(1.05rem,2.2vw,1.45rem);font-weight:700;margin-bottom:14px}
+.type-line .cursor{display:inline-block;width:3px;height:1em;background:var(--accent-2);margin-left:3px;vertical-align:-2px;animation:caret .8s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.hero p.lead{color:var(--text-2);font-size:1.08rem;max-width:560px;margin-bottom:32px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px}
+.btn{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;border-radius:999px;font-weight:700;font-size:.97rem;border:none;cursor:pointer;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+}
+.btn i{transition:transform .35s var(--ease)}
+.btn:hover i{transform:translateX(4px)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 16px 34px -12px rgba(109,40,217,.6)}
+.btn-primary:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 22px 42px -12px rgba(6,182,212,.6)}
+.btn-ghost{background:var(--glass);color:var(--text);border:1.5px solid var(--border);backdrop-filter:blur(10px)}
+.btn-ghost:hover{transform:translateY(-4px);border-color:var(--primary-2);box-shadow:var(--shadow-sm)}
+.btn::before{
+  content:"";position:absolute;top:0;left:-130%;width:55%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transition:left .65s var(--ease);
+}
+.btn:hover::before{left:140%}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:640px}
+.stat{
+  background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(14px);
+  border-radius:18px;padding:18px 12px;text-align:center;box-shadow:var(--shadow-sm);
+  transition:.4s var(--ease);
+}
+.stat:hover{transform:translateY(-7px);border-color:var(--primary-2);box-shadow:var(--shadow)}
+.stat b{display:block;font-size:clamp(1.4rem,2.6vw,2rem);font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.stat span{font-size:.74rem;font-weight:600;color:var(--text-2);letter-spacing:.03em}
+
+.hero-visual{position:relative;display:grid;place-items:center;min-height:440px}
+.profile-orb{
+  width:min(360px,80%);aspect-ratio:1;border-radius:50%;position:relative;
+  background:var(--grad);padding:6px;box-shadow:0 40px 80px -30px rgba(109,40,217,.55);
+  animation:orbFloat 6s ease-in-out infinite;
+}
+@keyframes orbFloat{50%{transform:translateY(-18px)}}
+.profile-orb .inner{
+  width:100%;height:100%;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;
+  overflow:hidden;position:relative;
+}
+.avatar-mono{
+  font-size:clamp(4.5rem,10vw,7rem);font-weight:900;background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.05em;
+}
+.avatar-img{
+  width:100%;height:100%;object-fit:cover;object-position:center 18%;
+  display:block;transform:scale(1.02);transition:transform .6s var(--ease);
+}
+.profile-orb:hover .avatar-img{transform:scale(1.08)}
+.avatar-tag{
+  position:absolute;bottom:16%;padding:7px 16px;border-radius:999px;font-size:.75rem;font-weight:700;
+  background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(10px);box-shadow:var(--shadow-sm);
+  color:var(--text);
+}
+.float-chip{
+  position:absolute;padding:13px 17px;border-radius:16px;font-size:.8rem;font-weight:700;
+  background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:9px;
+  animation:chipFloat 5s ease-in-out infinite;
+}
+.float-chip i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:.9rem}
+.fc1{top:8%;left:-4%;animation-delay:0s}
+.fc1 i{background:linear-gradient(135deg,#22c55e,#10b981)}
+.fc2{top:38%;right:-6%;animation-delay:-1.7s}
+.fc2 i{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.fc3{bottom:8%;left:4%;animation-delay:-3.4s}
+.fc3 i{background:linear-gradient(135deg,#06b6d4,#3b82f6)}
+@keyframes chipFloat{50%{transform:translateY(-14px) rotate(-2deg)}}
+.ring{position:absolute;border:1.5px dashed var(--border);border-radius:50%;animation:spin 28s linear infinite}
+.ring.r1{width:min(430px,92%);aspect-ratio:1}
+.ring.r2{width:min(510px,106%);aspect-ratio:1;animation-duration:44s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.scroll-hint{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;font-size:.7rem;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--text-2);font-weight:700;z-index:3;
+}
+.scroll-hint i{animation:hintBounce 1.6s infinite}
+@keyframes hintBounce{50%{transform:translateY(7px);color:var(--primary-2)}}
+
+/* ============ REVEAL ANIMATIONS ============ */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.left{transform:translateX(-52px)}
+.reveal.right{transform:translateX(52px)}
+.reveal.zoom{transform:scale(.9)}
+.reveal.show{opacity:1;transform:none}
+[data-delay="1"]{transition-delay:.12s}[data-delay="2"]{transition-delay:.24s}
+[data-delay="3"]{transition-delay:.36s}[data-delay="4"]{transition-delay:.48s}
+[data-delay="5"]{transition-delay:.6s}[data-delay="6"]{transition-delay:.72s}
+[data-delay="7"]{transition-delay:.84s}[data-delay="8"]{transition-delay:.96s}
+
+/* ============ ABOUT ============ */
+#about{background:linear-gradient(180deg,transparent,var(--bg-3) 18%,var(--bg-3) 82%,transparent)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.about-card{
+  position:relative;background:var(--bg-2);border:1px solid var(--border);border-radius:28px;
+  padding:38px 32px;box-shadow:var(--shadow);overflow:hidden;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.about-card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 34px 70px -24px rgba(30,20,80,.4)}
+.about-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad)}
+.about-avatar{
+  width:118px;height:118px;border-radius:32px;background:var(--grad);display:grid;place-items:center;
+  font-size:2.9rem;font-weight:900;color:#fff;margin-bottom:20px;
+  box-shadow:0 20px 40px -12px rgba(109,40,217,.55);
+  animation:avatarTilt 7s ease-in-out infinite;
+}
+@keyframes avatarTilt{50%{transform:rotate(4deg) translateY(-6px)}}
+.about-avatar{padding:4px;overflow:hidden}
+.about-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:28px;display:block}
+.about-card h3{font-size:1.55rem;font-weight:800;letter-spacing:-.02em}
+.about-card .role{color:var(--primary-2);font-weight:700;font-size:.92rem;margin:5px 0 14px}
+.about-card p{color:var(--text-2);font-size:.97rem;margin-bottom:18px}
+.skill-chips{display:flex;flex-wrap:wrap;gap:8px}
+.skill-chips span{
+  font-size:.76rem;font-weight:700;padding:7px 13px;border-radius:999px;
+  background:var(--grad-soft);border:1px solid var(--border);color:var(--primary-2);
+  transition:.3s var(--ease);
+}
+.skill-chips span:hover{background:var(--grad);color:#fff;transform:translateY(-3px)}
+.about-body h3{font-size:clamp(1.4rem,2.6vw,1.85rem);font-weight:800;margin-bottom:14px;letter-spacing:-.02em}
+.about-body>p{color:var(--text-2);margin-bottom:14px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:26px}
+.why-item{
+  display:flex;gap:13px;align-items:flex-start;background:var(--bg-2);
+  border:1px solid var(--border);border-radius:16px;padding:15px 16px;
+  transition:.4s var(--ease);
+}
+.why-item:hover{transform:translateY(-5px);border-color:var(--primary-2);box-shadow:var(--shadow-sm)}
+.why-item i{
+  flex-shrink:0;width:40px;height:40px;border-radius:12px;background:var(--grad);
+  color:#fff;display:grid;place-items:center;font-size:.95rem;
+}
+.why-item b{display:block;font-size:.93rem;margin-bottom:2px}
+.why-item small{color:var(--text-2);font-size:.8rem;line-height:1.45}
+
+/* progress bars */
+.progress-wrap{margin-top:32px;display:grid;gap:16px}
+.pbar-head{display:flex;justify-content:space-between;font-size:.87rem;font-weight:700;margin-bottom:7px}
+.pbar-head span:last-child{color:var(--primary-2)}
+.pbar{height:9px;border-radius:99px;background:var(--bg-3);border:1px solid var(--border);overflow:hidden}
+.pbar i{
+  display:block;height:100%;width:0;border-radius:99px;background:var(--grad);
+  transition:width 1.5s var(--ease);
+}
+
+/* ============ SERVICES ============ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.svc-card{
+  position:relative;background:var(--bg-2);border:1px solid var(--border);border-radius:24px;
+  padding:34px 28px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s;
+}
+.svc-card::after{
+  content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .5s var(--ease);
+  z-index:0;
+}
+.svc-card>*{position:relative;z-index:1;transition:color .5s var(--ease)}
+.svc-card:hover{transform:translateY(-12px);box-shadow:0 34px 60px -22px rgba(30,20,80,.45);border-color:transparent}
+.svc-card:hover::after{opacity:1}
+.svc-card:hover,.svc-card:hover p,.svc-card:hover .svc-num{color:rgba(255,255,255,.88)}
+.svc-card:hover h3,.svc-card:hover .learn{color:#fff}
+.svc-icon{
+  width:64px;height:64px;border-radius:19px;background:var(--grad-soft);
+  border:1px solid var(--border);display:grid;place-items:center;font-size:1.55rem;
+  color:var(--primary-2);margin-bottom:20px;transition:.5s var(--ease);
+}
+.svc-card:hover .svc-icon{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4);color:#fff;transform:rotate(-10deg) scale(1.08)}
+.svc-num{position:absolute;top:24px;right:26px;font-size:2.4rem;font-weight:900;color:var(--border);letter-spacing:-.04em}
+.svc-card h3{font-size:1.16rem;font-weight:800;margin-bottom:10px;letter-spacing:-.01em}
+.svc-card p{color:var(--text-2);font-size:.93rem;margin-bottom:20px;min-height:66px}
+.learn{
+  display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.88rem;
+  color:var(--primary-2);background:none;border:none;cursor:pointer;padding:0;
+}
+.learn i{transition:transform .35s var(--ease)}
+.svc-card:hover .learn i{transform:translateX(6px)}
+
+/* ============ PORTFOLIO ============ */
+#portfolio{background:linear-gradient(180deg,transparent,var(--bg-3) 12%,var(--bg-3) 88%,transparent)}
+.filters{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin:36px 0 42px}
+.filter-btn{
+  padding:11px 24px;border-radius:999px;border:1.5px solid var(--border);
+  background:var(--bg-2);font-weight:700;font-size:.88rem;cursor:pointer;color:var(--text-2);
+  transition:.4s var(--ease);
+}
+.filter-btn:hover{transform:translateY(-3px);border-color:var(--primary-2);color:var(--text)}
+.filter-btn.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 12px 26px -10px rgba(109,40,217,.55)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.p-card{
+  position:relative;border-radius:22px;overflow:hidden;background:var(--bg-2);
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .4s,filter .4s;
+  animation:cardIn .55s var(--ease) both;
+}
+@keyframes cardIn{from{opacity:0;transform:scale(.9) translateY(24px)}to{opacity:1;transform:none}}
+.p-card.hide-card{display:none}
+.p-card:hover{transform:translateY(-10px);box-shadow:0 32px 58px -20px rgba(30,20,80,.45)}
+.p-thumb{
+  height:170px;position:relative;display:grid;place-items:center;overflow:hidden;
+  color:#fff;font-size:3rem;
+}
+.p-thumb::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.18),transparent 55%)}
+.p-thumb i{position:relative;z-index:1;transition:transform .55s var(--ease);filter:drop-shadow(0 8px 18px rgba(0,0,0,.3))}
+.p-card:hover .p-thumb i{transform:scale(1.25) rotate(-8deg)}
+.p-body{padding:20px 20px 24px}
+.p-cat{
+  display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px;background:var(--grad-soft);color:var(--primary-2);margin-bottom:10px;
+}
+.p-body h3{font-size:1.03rem;font-weight:800;margin-bottom:7px;letter-spacing:-.01em}
+.p-body p{font-size:.86rem;color:var(--text-2);margin-bottom:16px;min-height:58px}
+.p-link{
+  display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--primary-2);
+}
+.p-link i{transition:transform .35s var(--ease)}
+.p-card:hover .p-link i{transform:translateX(6px) rotate(-15deg)}
+.p-overlay{
+  position:absolute;inset:0;background:linear-gradient(160deg,rgba(109,40,217,.88),rgba(6,182,212,.85));
+  display:grid;place-items:center;opacity:0;transition:opacity .45s var(--ease);z-index:3;
+}
+.p-card:hover .p-overlay{opacity:1}
+.p-view{
+  padding:13px 26px;border-radius:999px;background:#fff;color:var(--primary);font-weight:800;
+  font-size:.88rem;transform:translateY(16px);transition:transform .45s var(--ease) .06s;
+  display:flex;align-items:center;gap:9px;box-shadow:0 14px 30px -10px rgba(0,0,0,.35);
+}
+.p-card:hover .p-view{transform:none}
+
+/* ============ TESTIMONIALS ============ */
+.testi-stage{position:relative;margin-top:48px;overflow:hidden;border-radius:28px}
+.testi-track{display:flex;transition:transform .75s var(--ease)}
+.testi-slide{min-width:100%;padding:6px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.t-card{
+  background:var(--bg-2);border:1px solid var(--border);border-radius:24px;padding:30px 26px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease);
+}
+.t-card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.t-card::before{
+  content:"“";position:absolute;top:-18px;right:14px;font-size:7rem;font-weight:900;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.22;
+}
+.t-quote-icon{
+  width:48px;height:48px;border-radius:15px;background:var(--grad);color:#fff;
+  display:grid;place-items:center;font-size:1.15rem;margin-bottom:16px;
+  box-shadow:0 12px 26px -10px rgba(109,40,217,.55);
+}
+.stars{color:#f59e0b;font-size:.92rem;letter-spacing:3px;margin-bottom:13px}
+.stars i{animation:starPop .5s var(--ease) both}
+.stars i:nth-child(2){animation-delay:.08s}.stars i:nth-child(3){animation-delay:.16s}
+.stars i:nth-child(4){animation-delay:.24s}.stars i:nth-child(5){animation-delay:.32s}
+@keyframes starPop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.t-card p{font-size:.95rem;color:var(--text-2);font-style:italic;margin-bottom:20px;position:relative;z-index:1}
+.t-person{display:flex;align-items:center;gap:13px}
+.t-ava{
+  width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;
+  display:grid;place-items:center;font-size:1rem;flex-shrink:0;
+}
+.t-person b{display:block;font-size:.95rem}
+.t-person small{color:var(--text-2);font-size:.79rem}
+.testi-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:30px}
+.t-arrow{
+  width:48px;height:48px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg-2);
+  cursor:pointer;font-size:1rem;display:grid;place-items:center;color:var(--text);
+  transition:.35s var(--ease);
+}
+.t-arrow:hover{background:var(--grad);color:#fff;border-color:transparent;transform:scale(1.1)}
+.t-dots{display:flex;gap:9px}
+.t-dot{width:10px;height:10px;border-radius:99px;background:var(--border);border:none;cursor:pointer;transition:.4s var(--ease);padding:0}
+.t-dot.active{width:34px;background:var(--grad)}
+
+/* ============ CONTACT ============ */
+#contact{background:linear-gradient(180deg,transparent,var(--bg-3) 10%,var(--bg-3) 90%,transparent)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;margin-top:48px;align-items:start}
+.contact-info{
+  background:var(--grad);border-radius:28px;padding:42px 36px;color:#fff;position:relative;overflow:hidden;
+  box-shadow:0 34px 70px -26px rgba(109,40,217,.6);
+}
+.contact-info::before{
+  content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+  background:rgba(255,255,255,.12);top:-90px;right:-70px;
+}
+.contact-info::after{
+  content:"";position:absolute;width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,.09);bottom:-80px;left:-50px;
+}
+.contact-info>*{position:relative;z-index:1}
+.contact-info h3{font-size:1.7rem;font-weight:800;margin-bottom:10px;letter-spacing:-.02em}
+.contact-info>p{opacity:.88;font-size:.95rem;margin-bottom:30px}
+.c-item{
+  display:flex;gap:15px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2);
+  transition:.35s var(--ease);
+}
+.c-item:hover{padding-left:9px}
+.c-item:last-of-type{border-bottom:none}
+.c-item i{
+  width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.18);
+  display:grid;place-items:center;font-size:1.02rem;backdrop-filter:blur(6px);
+  transition:.35s var(--ease);flex-shrink:0;
+}
+.c-item:hover i{background:#fff;color:var(--primary);transform:rotate(-10deg) scale(1.08)}
+.c-item b{display:block;font-size:.9rem}
+.c-item span{font-size:.84rem;opacity:.85}
+.socials{display:flex;gap:11px;margin-top:30px}
+.soc{
+  width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:1.05rem;color:#fff;
+  transition:.4s var(--ease);
+}
+.soc:hover{background:#fff;color:var(--primary);transform:translateY(-7px) rotate(-8deg);box-shadow:0 14px 28px -10px rgba(0,0,0,.35)}
+.contact-form{
+  background:var(--bg-2);border:1px solid var(--border);border-radius:28px;padding:40px 36px;
+  box-shadow:var(--shadow);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field{margin-bottom:18px;position:relative}
+.field label{display:block;font-size:.8rem;font-weight:700;margin-bottom:7px;color:var(--text-2);letter-spacing:.03em}
+.field input,.field select,.field textarea{
+  width:100%;padding:14px 17px;border-radius:14px;border:1.5px solid var(--border);
+  background:var(--bg);font-size:.94rem;outline:none;transition:.35s var(--ease);
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--primary-2);box-shadow:0 0 0 4px rgba(139,92,246,.16);background:var(--bg-2);
+}
+.field textarea{min-height:130px;resize:vertical}
+.field i.ficon{position:absolute;right:16px;top:42px;color:var(--text-2);font-size:.9rem;pointer-events:none;transition:.3s}
+.field:focus-within i.ficon{color:var(--primary-2)}
+.form-note{font-size:.78rem;color:var(--text-2);margin-top:12px;text-align:center}
+.btn-submit{
+  width:100%;justify-content:center;padding:17px;font-size:1.02rem;
+}
+.form-success{
+  display:none;text-align:center;padding:26px 10px;
+}
+.form-success.show{display:block;animation:cardIn .5s var(--ease)}
+.form-success i{font-size:3rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
+.form-success h4{font-size:1.3rem;font-weight:800;margin-bottom:8px}
+.form-success p{color:var(--text-2);font-size:.93rem}
+
+/* ============ FOOTER ============ */
+footer{
+  background:linear-gradient(180deg,var(--bg-2),var(--bg-3));
+  border-top:1px solid var(--border);padding-top:70px;position:relative;overflow:hidden;
+}
+footer::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px}
+.foot-brand p{color:var(--text-2);font-size:.92rem;margin:16px 0 22px;max-width:300px}
+.foot-title{font-weight:800;font-size:1.02rem;margin-bottom:20px;position:relative;padding-bottom:11px}
+.foot-title::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:3px;border-radius:9px;background:var(--grad)}
+.foot-links li{margin-bottom:11px}
+.foot-links a{color:var(--text-2);font-size:.91rem;transition:.3s var(--ease);display:inline-flex;align-items:center;gap:8px}
+.foot-links a::before{content:"";width:0;height:2px;background:var(--grad);border-radius:9px;transition:width .3s var(--ease)}
+.foot-links a:hover{color:var(--primary-2);transform:translateX(5px)}
+.foot-links a:hover::before{width:14px}
+.foot-contact li{display:flex;gap:11px;margin-bottom:13px;color:var(--text-2);font-size:.9rem;align-items:center}
+.foot-contact i{width:36px;height:36px;border-radius:11px;background:var(--grad-soft);border:1px solid var(--border);display:grid;place-items:center;color:var(--primary-2);transition:.3s}
+.foot-contact li:hover i{background:var(--grad);color:#fff;transform:scale(1.08)}
+.foot-socials{display:flex;gap:10px;margin-top:6px}
+.foot-socials a{
+  width:42px;height:42px;border-radius:13px;background:var(--bg-2);border:1px solid var(--border);
+  display:grid;place-items:center;color:var(--text-2);transition:.4s var(--ease);
+}
+.foot-socials a:hover{background:var(--grad);color:#fff;transform:translateY(-6px);box-shadow:var(--shadow-sm)}
+.foot-bottom{
+  border-top:1px solid var(--border);padding:22px 0;text-align:center;
+  color:var(--text-2);font-size:.87rem;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+}
+.foot-bottom b{color:var(--primary-2)}
+
+/* ============ FLOATING UI ============ */
+#toTop{
+  position:fixed;right:26px;bottom:26px;z-index:900;width:52px;height:52px;border-radius:17px;
+  background:var(--grad);color:#fff;border:none;cursor:pointer;font-size:1.05rem;
+  box-shadow:0 16px 34px -12px rgba(109,40,217,.65);
+  opacity:0;visibility:hidden;transform:translateY(20px);transition:.45s var(--ease);
+}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:hover{transform:translateY(-6px) scale(1.06)}
+.wa-float{
+  position:fixed;left:26px;bottom:26px;z-index:900;width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,#22c55e,#10b981);color:#fff;display:grid;place-items:center;
+  font-size:1.4rem;box-shadow:0 16px 34px -12px rgba(16,185,129,.6);
+  transition:.4s var(--ease);animation:waPulse 2.4s infinite;
+}
+.wa-float:hover{transform:scale(1.12)}
+@keyframes waPulse{0%,100%{box-shadow:0 16px 34px -12px rgba(16,185,129,.6),0 0 0 0 rgba(16,185,129,.5)}50%{box-shadow:0 16px 34px -12px rgba(16,185,129,.6),0 0 0 16px rgba(16,185,129,0)}}
+
+/* progress line at top */
+#scrollLine{position:fixed;top:0;left:0;height:3.5px;width:0;background:var(--grad);z-index:1200;transition:width .1s linear}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1080px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:44px;text-align:center}
+  .hero p.lead{margin-inline:auto}
+  .hero-btns,.hero-stats{justify-content:center;margin-inline:auto}
+  .hero-visual{min-height:380px;order:-1}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .nav-links{
+    position:fixed;top:0;right:0;height:100vh;width:min(320px,84vw);flex-direction:column;
+    align-items:flex-start;justify-content:center;gap:6px;padding:80px 34px;
+    background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+    border-left:1px solid var(--glass-brd);transform:translateX(105%);transition:transform .5s var(--ease);
+    box-shadow:-20px 0 60px -20px rgba(0,0,0,.35);
+  }
+  .nav-links.open{transform:none}
+  .nav-links a{font-size:1.15rem;padding:13px 8px;width:100%}
+  .nav-links a::after{left:8px;right:auto;width:34px;bottom:8px}
+  .hamburger{display:flex}
+  .nav-cta{display:none}
+}
+@media(max-width:640px){
+  section{padding:72px 0}
+  .services-grid,.portfolio-grid,.testi-grid,.why,.form-row{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr;gap:32px}
+  .contact-form,.contact-info{padding:30px 22px}
+  .float-chip{font-size:.72rem;padding:10px 13px}
+  .fc1{left:0}.fc2{right:0}
+  .scroll-hint{display:none}
+  .p-body p{min-height:0}
+  .svc-card p{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-logo">B</div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-text">Loading Experience</div>
+  </div>
+</div>
+
+<div id="scrollLine"></div>
+<div id="particles" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="container">
+    <a href="#home" class="logo">
+      <span class="logo-mark"><i class="fa-solid fa-bag-shopping"></i></span>
+      <span>BukolaOwolade<small>Shopify Expert</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <a href="https://www.upwork.com/freelancers/~0139bad793ea94b591?mp_source=share" class="nav-cta" target="_blank" rel="noopener">Hire Me</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-badge reveal"><i class="fa-solid fa-circle-check"></i> Available for new projects — 2026</div>
+      <h1 class="reveal" data-delay="1">Helping Brands Build <span class="grad">High-Converting</span> Shopify Stores</h1>
+      <div class="type-line reveal" data-delay="2"><span id="typed"></span><span class="cursor"></span></div>
+      <p class="lead reveal" data-delay="3">I design, develop, optimize, and scale Shopify and Wix websites that drive traffic, increase conversions, and grow online businesses.</p>
+      <div class="hero-btns reveal" data-delay="4">
+        <a href="#portfolio" class="btn btn-primary">View Portfolio <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="https://www.upwork.com/freelancers/~0139bad793ea94b591?mp_source=share" class="btn btn-ghost" target="_blank" rel="noopener">Contact Me <i class="fa-solid fa-paper-plane"></i></a>
+      </div>
+      <div class="hero-stats reveal" data-delay="5">
+        <div class="stat"><b class="counter" data-target="8" data-suffix="+">0</b><span>Years Experience</span></div>
+        <div class="stat"><b class="counter" data-target="150" data-suffix="+">0</b><span>Projects Completed</span></div>
+        <div class="stat"><b class="counter" data-target="100" data-suffix="+">0</b><span>Happy Clients</span></div>
+        <div class="stat"><b class="counter" data-target="95" data-suffix="%">0</b><span>Client Satisfaction</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal right" data-delay="2">
+      <div class="ring r1"></div><div class="ring r2"></div>
+      <div class="profile-orb">
+        <div class="inner">
+          <img class="avatar-img" src="portfolio-avatar.png" alt="Bukola Owolade — Shopify Expert" width="360" height="360" fetchpriority="high">
+          <span class="avatar-tag"><i class="fa-brands fa-shopify" style="color:#22c55e"></i> Shopify Expert</span>
+        </div>
+      </div>
+      <div class="float-chip fc1"><i class="fa-solid fa-chart-line"></i> +180% Sales Growth</div>
+      <div class="float-chip fc2"><i class="fa-solid fa-rocket"></i> Speed Optimized</div>
+      <div class="float-chip fc3"><i class="fa-solid fa-magnifying-glass-chart"></i> Page 1 SEO</div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll <i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag"><i class="fa-solid fa-user"></i> About Me</span>
+      <h2 class="section-title">Turning Ideas Into <span>Revenue-Driving</span> Stores</h2>
+      <p class="section-sub">A passionate eCommerce specialist obsessed with design, speed, and conversions.</p>
+    </div>
+    <div class="about-grid" style="margin-top:52px">
+      <div class="about-card reveal left">
+        <div class="about-avatar"><img src="about-avatar.jpeg" alt="Bukola Owolade" width="118" height="118"></div>
+        <h3>Bukola Owolade</h3>
+        <div class="role">Shopify Expert | eCommerce Developer | SEO Specialist</div>
+        <p>For several years, I have partnered with brands, startups, and entrepreneurs to build and scale high-performing online stores. From full Shopify store development and customization to product management, SEO, email marketing, and Wix design — I deliver solutions engineered for growth.</p>
+        <div class="skill-chips">
+          <span>Shopify</span><span>Wix</span><span>SEO</span><span>Klaviyo</span>
+          <span>PageSpeed</span><span>CRO</span><span>Product Management</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="pbar-group" data-val="96">
+            <div class="pbar-head"><span>Shopify Development</span><span>96%</span></div>
+            <div class="pbar"><i></i></div>
+          </div>
+          <div class="pbar-group" data-val="92">
+            <div class="pbar-head"><span>SEO Optimization</span><span>92%</span></div>
+            <div class="pbar"><i></i></div>
+          </div>
+          <div class="pbar-group" data-val="89">
+            <div class="pbar-head"><span>Email Marketing</span><span>89%</span></div>
+            <div class="pbar"><i></i></div>
+          </div>
+          <div class="pbar-group" data-val="94">
+            <div class="pbar-head"><span>Wix Website Design</span><span>94%</span></div>
+            <div class="pbar"><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-body reveal right" data-delay="1">
+        <h3>Why Work With Me?</h3>
+        <p>I don't just build websites — I build digital sales machines. Every store I touch is crafted with a conversion-first mindset, rock-solid performance, and a design language that makes your brand unforgettable.</p>
+        <p>Whether you're launching a brand-new Shopify store, migrating platforms, cleaning up your product catalog, or climbing the search rankings, I handle the technical heavy lifting so you can focus on running your business.</p>
+        <div class="why">
+          <div class="why-item">
+            <i class="fa-solid fa-pen-ruler"></i>
+            <div><b>Professional Design</b><small>Pixel-perfect, brand-aligned interfaces that build instant trust.</small></div>
+          </div>
+          <div class="why-item">
+            <i class="fa-solid fa-bullseye"></i>
+            <div><b>Conversion-Focused Strategy</b><small>Every layout decision is engineered to turn visitors into buyers.</small></div>
+          </div>
+          <div class="why-item">
+            <i class="fa-solid fa-bolt"></i>
+            <div><b>Fast Delivery</b><small>Clear timelines and rapid turnaround without cutting corners.</small></div>
+          </div>
+          <div class="why-item">
+            <i class="fa-solid fa-headset"></i>
+            <div><b>Ongoing Support</b><small>Post-launch care, updates, and growth guidance you can rely on.</small></div>
+          </div>
+          <div class="why-item" style="grid-column:1/-1">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <div><b>Mobile Responsive Development</b><small>Flawless experiences on every screen size — because most shoppers browse on mobile first.</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag"><i class="fa-solid fa-layer-group"></i> My Services</span>
+      <h2 class="section-title">Services That <span>Scale Your</span> Business</h2>
+      <p class="section-sub">End-to-end eCommerce solutions — from first theme draft to ongoing store growth.</p>
+    </div>
+    <div class="services-grid">
+      <article class="svc-card reveal" data-delay="1">
+        <span class="svc-num">01</span>
+        <div class="svc-icon"><i class="fa-brands fa-shopify"></i></div>
+        <h3>Shopify Store Development</h3>
+        <p>Custom Shopify stores designed for performance and sales.</p>
+        <button class="learn">Learn More <i class="fa-solid fa-arrow-right"></i></button>
+      </article>
+      <article class="svc-card reveal" data-delay="2">
+        <span class="svc-num">02</span>
+        <div class="svc-icon"><i class="fa-solid fa-box-open"></i></div>
+        <h3>Product Uploading</h3>
+        <p>Professional product listing, organization, and inventory management.</p>
+        <button class="learn">Learn More <i class="fa-solid fa-arrow-right"></i></button>
+      </article>
+      <article class="svc-card reveal" data-delay="3">
+        <span class="svc-num">03</span>
+        <div class="svc-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <h3>SEO Optimization</h3>
+        <p>On-page and technical SEO strategies to improve rankings and visibility.</p>
+        <button class="learn">Learn More <i class="fa-solid fa-arrow-right"></i></button>
+      </article>
+      <article class="svc-card reveal" data-delay="4">
+        <span class="svc-num">04</span>
+        <div class="svc-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+        <h3>Email Marketing</h3>
+        <p>Email automation, abandoned cart recovery, newsletters, and campaigns.</p>
+        <button class="learn">Learn More <i class="fa-solid fa-arrow-right"></i></button>
+      </article>
+      <article class="svc-card reveal" data-delay="5">
+        <span class="svc-num">05</span>
+        <div class="svc-icon"><i class="fa-solid fa-window-maximize"></i></div>
+        <h3>Wix Website Design</h3>
+        <p>Modern and responsive Wix websites for businesses and personal brands.</p>
+        <button class="learn">Learn More <i class="fa-solid fa-arrow-right"></i></button>
+      </article>
+      <article class="svc-card reveal" data-delay="6">
+        <span class="svc-num">06</span>
+        <div class="svc-icon"><i class="fa-solid fa-gears"></i></div>
+        <h3>Shopify Management</h3>
+        <p>Store maintenance, updates, optimization, and growth support.</p>
+        <button class="learn">Learn More <i class="fa-solid fa-arrow-right"></i></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag"><i class="fa-solid fa-briefcase"></i> Portfolio</span>
+      <h2 class="section-title">Featured <span>Project</span> Work</h2>
+      <p class="section-sub">A selection of recent Shopify, Wix, SEO, and marketing projects delivered for global clients.</p>
+    </div>
+    <div class="filters reveal" data-delay="1" role="tablist" aria-label="Portfolio filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="shopify">Shopify</button>
+      <button class="filter-btn" data-filter="wix">Wix</button>
+      <button class="filter-btn" data-filter="seo">SEO</button>
+      <button class="filter-btn" data-filter="marketing">Marketing</button>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid">
+      <article class="p-card reveal" data-cat="shopify" data-delay="1">
+        <div class="p-thumb" style="background:linear-gradient(135deg,#6d28d9,#06b6d4)"><i class="fa-brands fa-shopify"></i></div>
+        <div class="p-body">
+          <span class="p-cat">Shopify</span>
+          <h3>Luxe Beauty Shopify Store</h3>
+          <p>Full custom Shopify build with conversion-optimized PDPs and 2.1s load time.</p>
+          <a class="p-link" href="#contact">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="p-overlay"><span class="p-view"><i class="fa-solid fa-eye"></i> View Project</span></div>
+      </article>
+      <article class="p-card reveal" data-cat="wix" data-delay="2">
+        <div class="p-thumb" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><i class="fa-solid fa-window-maximize"></i></div>
+        <div class="p-body">
+          <span class="p-cat">Wix</span>
+          <h3>Studio Nova Portfolio Site</h3>
+          <p>Elegant Wix site for a creative studio with booking and contact integrations.</p>
+          <a class="p-link" href="#contact">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="p-overlay"><span class="p-view"><i class="fa-solid fa-eye"></i> View Project</span></div>
+      </article>
+      <article class="p-card reveal" data-cat="seo" data-delay="3">
+        <div class="p-thumb" style="background:linear-gradient(135deg,#059669,#06b6d4)"><i class="fa-solid fa-chart-simple"></i></div>
+        <div class="p-body">
+          <span class="p-cat">SEO</span>
+          <h3>Organic Traffic Revival</h3>
+          <p>Technical SEO overhaul that lifted organic sessions by 240% in 6 months.</p>
+          <a class="p-link" href="#contact">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="p-overlay"><span class="p-view"><i class="fa-solid fa-eye"></i> View Project</span></div>
+      </article>
+      <article class="p-card reveal" data-cat="marketing" data-delay="4">
+        <div class="p-thumb" style="background:linear-gradient(135deg,#db2777,#8b5cf6)"><i class="fa-solid fa-envelope-open-text"></i></div>
+        <div class="p-body">
+          <span class="p-cat">Marketing</span>
+          <h3>Abandoned Cart Flow System</h3>
+          <p>Klaviyo automation recovering 18% of abandoned carts for a fashion brand.</p>
+          <a class="p-link" href="#contact">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="p-overlay"><span class="p-view"><i class="fa-solid fa-eye"></i> View Project</span></div>
+      </article>
+      <article class="p-card reveal" data-cat="shopify" data-delay="5">
+        <div class="p-thumb" style="background:linear-gradient(135deg,#4f46e5,#22d3ee)"><i class="fa-brands fa-shopify"></i></div>
+        <div class="p-body">
+          <span class="p-cat">Shopify</span>
+          <h3>FitGear Nutrition Store</h3>
+          <p>Speed-optimized Shopify Plus storefront with subscription bundling.</p>
+          <a class="p-link" href="#contact">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="p-overlay"><span class="p-view"><i class="fa-solid fa-eye"></i> View Project</span></div>
+      </article>
+      <article class="p-card reveal" data-cat="wix" data-delay="6">
+        <div class="p-thumb" style="background:linear-gradient(135deg,#0891b2,#3b82f6)"><i class="fa-solid fa-paint-brush"></i></div>
+        <div class="p-body">
+          <span class="p-cat">Wix</span>
+          <h3>Bloom Café Website</h3>
+          <p>Responsive Wix design with menu, reservations, and local SEO setup.</p>
+          <a class="p-link" href="#contact">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="p-overlay"><span class="p-view"><i class="fa-solid fa-eye"></i> View Project</span></div>
+      </article>
+      <article class="p-card reveal" data-cat="seo" data-delay="7">
+        <div class="p-thumb" style="background:linear-gradient(135deg,#7c3aed,#ec4899)"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <div class="p-body">
+          <span class="p-cat">SEO</span>
+          <h3>Local SEO Domination</h3>
+          <p>Local pack rankings for a multi-location retailer across 12 cities.</p>
+          <a class="p-link" href="#contact">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="p-overlay"><span class="p-view"><i class="fa-solid fa-eye"></i> View Project</span></div>
+      </article>
+      <article class="p-card reveal" data-cat="marketing" data-delay="8">
+        <div class="p-thumb" style="background:linear-gradient(135deg,#ea580c,#eab308)"><i class="fa-solid fa-bullhorn"></i></div>
+        <div class="p-body">
+          <span class="p-cat">Marketing</span>
+          <h3>Black Friday Campaign</h3>
+          <p>Multi-channel promo funnel that generated $120K in 72 hours.</p>
+          <a class="p-link" href="#contact">View Project <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="p-overlay"><span class="p-view"><i class="fa-solid fa-eye"></i> View Project</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag"><i class="fa-solid fa-star"></i> Testimonials</span>
+      <h2 class="section-title">What Clients <span>Say</span></h2>
+      <p class="section-sub">Real feedback from founders and brands I've helped grow.</p>
+    </div>
+    <div class="testi-stage reveal" data-delay="1">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-slide">
+          <div class="testi-grid">
+            <div class="t-card">
+              <div class="t-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p>"Bukola transformed our Shopify store and increased our conversion rate significantly. Highly recommended."</p>
+              <div class="t-person"><span class="t-ava">AM</span><div><b>Amara Mensah</b><small>Founder, Luxe Beauty</small></div></div>
+            </div>
+            <div class="t-card">
+              <div class="t-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p>"Our organic traffic tripled within four months of her SEO work. She knows eCommerce inside out."</p>
+              <div class="t-person"><span class="t-ava">JT</span><div><b>James Thompson</b><small>Director, FitGear Nutrition</small></div></div>
+            </div>
+            <div class="t-card">
+              <div class="t-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p>"Fast, professional, and incredibly detail-oriented. Our store loads in under two seconds now."</p>
+              <div class="t-person"><span class="t-ava">RK</span><div><b>Rachel Kim</b><small>COO, Studio Nova</small></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-slide">
+          <div class="testi-grid">
+            <div class="t-card">
+              <div class="t-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p>"The abandoned cart flows she built recovered thousands in lost revenue. Best investment we made."</p>
+              <div class="t-person"><span class="t-ava">DO</span><div><b>Daniel Okafor</b><small>Owner, Urban Threadz</small></div></div>
+            </div>
+            <div class="t-card">
+              <div class="t-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p>"From product uploads to launch day, everything was seamless. Our Wix site looks absolutely premium."</p>
+              <div class="t-person"><span class="t-ava">SP</span><div><b>Sofia Petrova</b><small>Founder, Bloom Café</small></div></div>
+            </div>
+            <div class="t-card">
+              <div class="t-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p>"A true Shopify expert. Communication was flawless and the results exceeded every expectation."</p>
+              <div class="t-person"><span class="t-ava">LC</span><div><b>Linda Chen</b><small>Marketing Lead, Pawsome Pet</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-nav reveal" data-delay="2">
+      <button class="t-arrow" id="tPrev" aria-label="Previous reviews"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="t-dots" id="tDots"></div>
+      <button class="t-arrow" id="tNext" aria-label="Next reviews"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Contact</span>
+      <h2 class="section-title">Let's Build Something <span>Amazing</span></h2>
+      <p class="section-sub">Tell me about your project — I'll get back to you within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <aside class="contact-info reveal left">
+        <h3>Get In Touch</h3>
+        <p>Have a store to launch, optimize, or scale? Reach out through any channel below — let's turn your ideas into results.</p>
+        <div class="c-item"><i class="fa-solid fa-envelope"></i><div><b>Email</b><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="83f0efeaf5e6f1e1e6e0e8faf0eceff6f7eaecedc3e4eee2eaefade0ecee">[email&#160;protected]</a></span></div></div>
+        <div class="c-item"><i class="fa-solid fa-phone"></i><div><b>Phone</b><span>+234 913 425 7307</span></div></div>
+        <div class="c-item"><i class="fa-brands fa-whatsapp"></i><div><b>WhatsApp</b><span>+234 913 425 7307</span></div></div>
+        <div class="c-item"><i class="fa-solid fa-location-dot"></i><div><b>Location</b><span>Lagos, Nigeria — Working Worldwide</span></div></div>
+        <div class="socials" aria-label="Social media">
+          <a class="soc" href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a class="soc" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="soc" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a class="soc" href="#" aria-label="Fiverr"><i class="fa-solid fa-briefcase"></i></a>
+          <a class="soc" href="#" aria-label="Upwork"><i class="fa-brands fa-upwork"></i></a>
+        </div>
+      </aside>
+      <div class="contact-form reveal right" data-delay="1">
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="fname">Full Name *</label>
+              <input type="text" id="fname" name="fname" placeholder="John Doe" required>
+              <i class="fa-solid fa-user ficon"></i>
+            </div>
+            <div class="field">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="john@brand.com" required>
+              <i class="fa-solid fa-envelope ficon"></i>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+234 913 425 7307">
+              <i class="fa-solid fa-phone ficon"></i>
+            </div>
+            <div class="field">
+              <label for="service">Service Needed *</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option>Shopify Store Development</option>
+                <option>Shopify Store Customization</option>
+                <option>Product Uploading &amp; Management</option>
+                <option>SEO Optimization</option>
+                <option>Email Marketing</option>
+                <option>Wix Website Design</option>
+                <option>Shopify Speed Optimization</option>
+                <option>Shopify Store Management</option>
+              </select>
+              <i class="fa-solid fa-chevron-down ficon"></i>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project, goals, and timeline..." required></textarea>
+            <i class="fa-solid fa-comment-dots ficon" style="top:auto;bottom:18px"></i>
+          </div>
+          <button type="submit" class="btn btn-primary btn-submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+          <p class="form-note"><i class="fa-solid fa-lock"></i> Your information is safe and never shared.</p>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <i class="fa-solid fa-circle-check"></i>
+          <h4>Message Sent!</h4>
+          <p>Thank you for reaching out. I'll respond within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand reveal">
+        <a href="#home" class="logo">
+          <span class="logo-mark"><i class="fa-solid fa-bag-shopping"></i></span>
+          <span>BukolaOwolade<small>Shopify Expert</small></span>
+        </a>
+        <p>Helping brands build high-converting Shopify and Wix stores that drive traffic, increase conversions, and grow online businesses.</p>
+        <div class="foot-socials">
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Fiverr"><i class="fa-solid fa-briefcase"></i></a>
+          <a href="#" aria-label="Upwork"><i class="fa-brands fa-upwork"></i></a>
+        </div>
+      </div>
+      <div class="reveal" data-delay="1">
+        <h4 class="foot-title">Quick Links</h4>
+        <ul class="foot-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="reveal" data-delay="2">
+        <h4 class="foot-title">Services</h4>
+        <ul class="foot-links">
+          <li><a href="#services">Shopify Development</a></li>
+          <li><a href="#services">Store Customization</a></li>
+          <li><a href="#services">Product Uploading</a></li>
+          <li><a href="#services">SEO Optimization</a></li>
+          <li><a href="#services">Email Marketing</a></li>
+          <li><a href="#services">Wix Design</a></li>
+        </ul>
+      </div>
+      <div class="reveal" data-delay="3">
+        <h4 class="foot-title">Contact</h4>
+        <ul class="foot-contact">
+          <li><i class="fa-solid fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8af9e6e3fceff8e8efe9e1f3f9e5e6fffee3e5e4caede7ebe3e6a4e9e5e7">[email&#160;protected]</a></li>
+          <li><i class="fa-solid fa-phone"></i> +234 913 425 7307</li>
+          <li><i class="fa-brands fa-whatsapp"></i> +234 913 425 7307</li>
+          <li><i class="fa-solid fa-location-dot"></i> Lagos, Nigeria</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 <b>Bukola</b> | Shopify Expert. All Rights Reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING -->
+<button id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<a class="wa-float" href="https://wa.me/2349134257307" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function(){
+"use strict";
+const $=(s,c)=>(c||document).querySelector(s);
+const $$=(s,c)=>Array.from((c||document).querySelectorAll(s));
+
+/* ---------- Loader ---------- */
+window.addEventListener("load",()=>{setTimeout(()=>$("#loader").classList.add("hide"),900);});
+setTimeout(()=>$("#loader").classList.add("hide"),3500); // safety
+
+/* ---------- Particles ---------- */
+(function particles(){
+  const box=$("#particles");
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const n=window.innerWidth<640?12:24;
+  for(let i=0;i<n;i++){
+    const p=document.createElement("span");
+    p.className="particle";
+    const s=4+Math.random()*10;
+    p.style.width=p.style.height=s+"px";
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDuration=(12+Math.random()*18)+"s";
+    p.style.animationDelay=(-Math.random()*24)+"s";
+    p.style.opacity=(0.25+Math.random()*0.4).toFixed(2);
+    box.appendChild(p);
+  }
+})();
+
+/* ---------- Nav scroll state + active link + scroll progress ---------- */
+const nav=$("#nav"),toTop=$("#toTop"),scrollLine=$("#scrollLine");
+const sections=$$("section[id]");
+const navAnchors=$$(".nav-links a");
+function onScroll(){
+  const y=window.scrollY;
+  nav.classList.toggle("scrolled",y>30);
+  toTop.classList.toggle("show",y>500);
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  scrollLine.style.width=(h>0?(y/h)*100:0)+"%";
+  let cur="home";
+  sections.forEach(s=>{if(y>=s.offsetTop-140)cur=s.id;});
+  navAnchors.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur));
+}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ---------- Mobile menu ---------- */
+const burger=$("#hamburger"),navLinks=$("#navLinks");
+burger.addEventListener("click",()=>{
+  const open=navLinks.classList.toggle("open");
+  burger.classList.toggle("open",open);
+  burger.setAttribute("aria-expanded",open);
+  document.body.style.overflow=open?"hidden":"";
+});
+navAnchors.forEach(a=>a.addEventListener("click",()=>{
+  navLinks.classList.remove("open");burger.classList.remove("open");
+  burger.setAttribute("aria-expanded","false");document.body.style.overflow="";
+}));
+
+/* ---------- Theme toggle ---------- */
+const themeBtn=$("#themeToggle"),html=document.documentElement;
+function setTheme(t){
+  html.setAttribute("data-theme",t);
+  themeBtn.innerHTML=t==="dark"?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';
+  try{localStorage.setItem("bo-theme",t);}catch(e){}
+}
+try{const saved=localStorage.getItem("bo-theme");if(saved)setTheme(saved);
+else if(window.matchMedia("(prefers-color-scheme: dark)").matches)setTheme("dark");}catch(e){}
+themeBtn.addEventListener("click",()=>{
+  setTheme(html.getAttribute("data-theme")==="dark"?"light":"dark");
+});
+
+/* ---------- Reveal on scroll ---------- */
+const revealEls=$$(".reveal");
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target);}});
+},{threshold:.14,rootMargin:"0px 0px -40px 0px"});
+revealEls.forEach(el=>io.observe(el));
+
+/* ---------- Counters ---------- */
+function animateCounter(el){
+  const target=+el.dataset.target,suffix=el.dataset.suffix||"";
+  const dur=1800,start=performance.now();
+  function tick(now){
+    const p=Math.min((now-start)/dur,1);
+    const eased=1-Math.pow(1-p,3);
+    el.textContent=Math.round(target*eased)+suffix;
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const cIO=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);cIO.unobserve(e.target);}});
+},{threshold:.5});
+$$(".counter").forEach(c=>cIO.observe(c));
+
+/* ---------- Progress bars ---------- */
+const pIO=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const fill=$("i",e.target);
+      setTimeout(()=>{fill.style.width=e.target.dataset.val+"%";},150);
+      pIO.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+$$(".pbar-group").forEach(g=>pIO.observe(g));
+
+/* ---------- Typing effect ---------- */
+(function typing(){
+  const el=$("#typed");
+  const phrases=[
+    "Shopify Store Development",
+    "Conversion-Focused Design",
+    "SEO That Ranks",
+    "Email Marketing That Sells",
+    "Wix Website Design"
+  ];
+  let pi=0,ci=0,deleting=false;
+  function loop(){
+    const word=phrases[pi];
+    el.textContent=deleting?word.slice(0,--ci):word.slice(0,++ci);
+    let delay=deleting?45:85;
+    if(!deleting&&ci===word.length){delay=1900;deleting=true;}
+    else if(deleting&&ci===0){deleting=false;pi=(pi+1)%phrases.length;delay=350;}
+    setTimeout(loop,delay);
+  }
+  loop();
+})();
+
+/* ---------- Portfolio filter ---------- */
+const filterBtns=$$(".filter-btn"),cards=$$(".p-card");
+filterBtns.forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    filterBtns.forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const f=btn.dataset.filter;
+    cards.forEach((c,i)=>{
+      const show=f==="all"||c.dataset.cat===f;
+      if(show){
+        c.classList.remove("hide-card");
+        c.style.animation="none";void c.offsetWidth;
+        c.style.animation=`cardIn .5s ${i*0.06}s var(--ease) both`;
+      }else{
+        c.classList.add("hide-card");
+      }
+    });
+  });
+});
+
+/* ---------- Testimonial slider ---------- */
+(function testimonials(){
+  const track=$("#testiTrack"),dotsBox=$("#tDots");
+  const slides=$$(".testi-slide",track);
+  let idx=0,timer;
+  slides.forEach((_,i)=>{
+    const d=document.createElement("button");
+    d.className="t-dot"+(i===0?" active":"");
+    d.setAttribute("aria-label","Go to review slide "+(i+1));
+    d.addEventListener("click",()=>{go(i);restart();});
+    dotsBox.appendChild(d);
+  });
+  const dots=$$(".t-dot",dotsBox);
+  function go(i){
+    idx=(i+slides.length)%slides.length;
+    track.style.transform=`translateX(-${idx*100}%)`;
+    dots.forEach((d,j)=>d.classList.toggle("active",j===idx));
+  }
+  function restart(){clearInterval(timer);timer=setInterval(()=>go(idx+1),5000);}
+  $("#tNext").addEventListener("click",()=>{go(idx+1);restart();});
+  $("#tPrev").addEventListener("click",()=>{go(idx-1);restart();});
+  restart();
+  // swipe support
+  let sx=null;
+  track.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;},{passive:true});
+  track.addEventListener("touchend",e=>{
+    if(sx===null)return;
+    const dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>50){go(idx+(dx<0?1:-1));restart();}
+    sx=null;
+  },{passive:true});
+})();
+
+/* ---------- Contact form ---------- */
+$("#contactForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){this.reportValidity();return;}
+  const btn=$(".btn-submit",this);
+  btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+  setTimeout(()=>{
+    this.style.display="none";
+    $("#formSuccess").classList.add("show");
+  },1200);
+});
+
+/* ---------- Learn more buttons ---------- */
+$$(".learn").forEach(b=>b.addEventListener("click",()=>{
+  document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+}));
+
+/* ---------- Back to top ---------- */
+toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+/* ---------- Tilt effect on service cards (desktop) ---------- */
+if(window.matchMedia("(hover:hover)").matches){
+  $$(".svc-card").forEach(card=>{
+    card.addEventListener("mousemove",e=>{
+      const r=card.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5;
+      const y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform=`translateY(-12px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*7).toFixed(2)}deg)`;
+    });
+    card.addEventListener("mouseleave",()=>{card.style.transform="";});
+  });
+}
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
